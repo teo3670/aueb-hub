@@ -1,0 +1,17 @@
+name: Ρούσσος Δημήτρης
+university: Οικονομικό Πανεπιστήμιο Αθηνών (ΟΠΑ)
+department: Πληροφορικής
+year: 1ο έτος
+skills:
+  - Python
+  - Flutter (Dart)
+  - SQL / MariaDB / PostgreSQL
+  - HTML / CSS
+  - Arduino (C / C++)
+  - Unity (C#)
+lookingFor: Hackathons, startup co-founders & collaborations.
+github: MimisLovesToProgram
+linkedin: https://www.linkedin.com/in/dimitris-roussos-225454312/
+repos:
+  - MimisLovesToProgram/Stock_Trader
+  - MimisLovesToProgram/LocalAIFacilitator
