@@ -1,10 +1,10 @@
 ---
 import Panel from '../components/Panel.astro';
 import Base from '../layouts/Base.astro';
+import Filters from '../components/Filters.astro';
 import Opening from '../components/Opening.astro';
 import { openings, OPENING_DAYS } from '../lib/data';
 import { formUrl } from '../lib/site';
-const filters = [['all', 'Όλες'], ['project', 'Projects'], ['hackathon', 'Hackathons'], ['available', 'Διαθέσιμα άτομα']];
 ---
 <Base title="Αγγελίες">
   <div class="page">
@@ -13,11 +13,7 @@ const filters = [['all', 'Όλες'], ['project', 'Projects'], ['hackathon', 'Ha
     <a class="button" href={formUrl('opening')}>Βάλε αγγελία</a>
   </div></Panel>
   <div>
-      {openings.length > 0 && (
-        <div class="filters" role="group" aria-label="Είδος αγγελίας" hidden>
-          {filters.map(([value, label]) => <button type="button" data-filter={value} aria-pressed={value === 'all' ? 'true' : 'false'}>{label}</button>)}
-        </div>
-      )}
+      {openings.length > 0 && <Filters label="Είδος αγγελίας" options={[['all', 'Όλες'], ['project', 'Projects'], ['hackathon', 'Hackathons'], ['available', 'Διαθέσιμα άτομα']]} />}
       <div class="board">{openings.map((o) => <Opening opening={o} level="h2" />)}</div>
       <div class="none plate empty" role="status" hidden={openings.length > 0}>
         <p><strong>Καμία ανοιχτή αγγελία εδώ</strong></p>
@@ -27,31 +23,3 @@ const filters = [['all', 'Όλες'], ['project', 'Projects'], ['hackathon', 'Ha
   </div>
   </div>
 </Base>
-
-<script>
-  const group = document.querySelector<HTMLElement>('.filters');
-  const sheets = document.querySelectorAll<HTMLElement>('[data-type]');
-  const none = document.querySelector<HTMLElement>('.none')!;
-  if (group) {
-    group.hidden = false;
-    const buttons = group.querySelectorAll('button');
-    group.addEventListener('click', (event) => {
-      const button = (event.target as Element).closest('button');
-      if (!button) return;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      let shown = 0;
-      sheets.forEach((s) => {
-        s.hidden = button.dataset.filter !== 'all' && s.dataset.type !== button.dataset.filter;
-        if (!s.hidden) shown++;
-      });
-      none.hidden = shown > 0;
-    });
-  }
-</script>
-
-<style>
-  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.4rem; }
-  button { padding: 0.4rem 0.9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 400 0.9375rem/1.6 var(--mono); cursor: pointer; }
-  button:hover { border-color: var(--accent); }
-  button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
-</style>

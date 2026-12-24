@@ -5,11 +5,13 @@ import rolesFile from '../../roles.yml?raw';
 
 const DAY = 86_400_000;
 export const OPENING_DAYS = 30;
+export const IDEA_DAYS = 90;
 
 const all = {
   members: await getCollection('members'),
   projects: await getCollection('projects'),
   openings: await getCollection('openings'),
+  ideas: await getCollection('ideas'),
   events: await getCollection('events'),
 };
 
@@ -30,6 +32,13 @@ for (const { id, data } of all.openings) {
   mustMember(data.author.id, file);
   if (data.project) must(has(all.projects, data.project.id), file, `δεν υπάρχει project «${data.project.id}»`);
   if (data.event) must(has(all.events, data.event.id), file, `δεν υπάρχει event «${data.event.id}»`);
+  must(data.posted.getTime() <= Date.now() + DAY, file, 'η ημερομηνία posted είναι στο μέλλον');
+}
+
+for (const { id, data } of all.ideas) {
+  const file = `ideas/${id}`;
+  mustMember(data.author.id, file);
+  if (data.project) must(has(all.projects, data.project.id), file, `δεν υπάρχει project «${data.project.id}»`);
   must(data.posted.getTime() <= Date.now() + DAY, file, 'η ημερομηνία posted είναι στο μέλλον');
 }
 
@@ -55,8 +64,9 @@ export const isPast = (e: CollectionEntry<'events'>) =>
 
 export const daysUntil = (e: CollectionEntry<'events'>) => Math.ceil((e.data.date.getTime() - Date.now()) / DAY);
 
-export const daysLeft = (o: CollectionEntry<'openings'>) =>
-  Math.ceil((o.data.posted.getTime() + OPENING_DAYS * DAY - Date.now()) / DAY);
+const remaining = (posted: Date, days: number) => Math.ceil((posted.getTime() + days * DAY - Date.now()) / DAY);
+export const daysLeft = (o: CollectionEntry<'openings'>) => remaining(o.data.posted, OPENING_DAYS);
+export const ideaDaysLeft = (i: CollectionEntry<'ideas'>) => remaining(i.data.posted, IDEA_DAYS);
 
 export const members = withoutExamples(all.members).sort((a, b) => a.data.name.localeCompare(b.data.name, 'el'));
 export const projects = withoutExamples(all.projects).sort(
@@ -68,6 +78,10 @@ export const openings = withoutExamples(all.openings)
     const event = all.events.find((e) => e.id === o.data.event?.id);
     return daysLeft(o) > 0 && !(event && isPast(event));
   })
+  .sort((a, b) => b.data.posted.getTime() - a.data.posted.getTime());
+
+export const ideas = withoutExamples(all.ideas)
+  .filter((i) => i.data.example || (!i.data.project && ideaDaysLeft(i) > 0))
   .sort((a, b) => b.data.posted.getTime() - a.data.posted.getTime());
 
 const events = withoutExamples(all.events).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());

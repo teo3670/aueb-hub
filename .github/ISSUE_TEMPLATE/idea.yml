@@ -1,0 +1,28 @@
+name: Βάλε ιδέα
+description: Πες τι θέλεις να φτιαχτεί και βρες άτομα, από την αρχή ή πάνω σε υπάρχον repo
+title: "Νέα ιδέα"
+body:
+  - type: markdown
+    attributes:
+      value: Χρειάζεται να έχεις ήδη προφίλ στο site. Η ιδέα είναι δημόσια και μένει 90 ημέρες. Για ανανέωση ή διόρθωση, κάνε edit σε αυτό το issue.
+  - type: input
+    attributes: { label: Τίτλος ιδέας, description: Έως 80 χαρακτήρες., placeholder: Πού έχει ελεύθερο τραπέζι για διάβασμα }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Τι θέλεις να φτιαχτεί, description: "20 έως 500 χαρακτήρες. Ποιο πρόβλημα λύνει και για ποιον;" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Repo της ιδέας, description: "Αν υπάρχει ήδη κώδικας. Άφησέ το κενό αν ξεκινάει από την αρχή.", placeholder: username/repo }
+  - type: input
+    attributes: { label: Τι υπάρχει ήδη, description: "Προαιρετικό, έως 200 χαρακτήρες. Τι δουλεύει και από πού συνεχίζει κάποιος;" }
+  - type: textarea
+    attributes:
+      label: Ποιους ψάχνεις
+      description: "Ένα ανά γραμμή, έως 6, έως 50 χαρακτήρες το καθένα."
+      placeholder: "Frontend\nDesign\nΚάποιον να μιλήσει με χρήστες"
+    validations: { required: true }
+  - type: input
+    attributes: { label: Πώς θα σε βρουν, description: Email ή σύνδεσμος με https. Θα είναι δημόσιο. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Έγινε project, description: "Συμπλήρωσέ το αργότερα, όταν η ιδέα μπει στα Projects: το τελευταίο κομμάτι της διεύθυνσής του. Τότε φεύγει από τις ιδέες.", placeholder: aueb-hub }

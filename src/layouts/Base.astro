@@ -18,12 +18,13 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} | aueb hub` : 'aueb hub: από εργασία σε startup';
 const nav: [href: string, label: string][] = [
+  ['/ideas/', 'Ιδέες'],
   ['/openings/', 'Αγγελίες'],
   ['/projects/', 'Projects'],
   ['/events/', 'Events'],
 ];
 const tabs: [href: string, icon: string, label: string][] = [
-  ['/', '~/', 'Αρχική'],
+  ['/ideas/', '*', 'Ιδέες'], // η αρχική ανοίγει από το όνομα πάνω αριστερά
   ['/openings/', '[ ]', 'Αγγελίες'],
   ['/projects/', '{ }', 'Projects'],
   ['/events/', '31', 'Events'],
@@ -36,11 +37,11 @@ const people: [href: string, label: string][] = [
 const here = Astro.url.pathname;
 // Κάθε σελίδα κλείνει με μια λωρίδα προς το επόμενο βήμα.
 const calls = here.startsWith(path('/join/'))
-  ? { href: path('/openings/'), label: 'Δες τις αγγελίες', words: ['Βρες ομάδα', 'startup', 'hackathon', 'project'] }
+  ? { href: path('/ideas/'), label: 'Δες τις ιδέες', words: ['Ιδέες', 'από την αρχή', 'πάνω σε repo', 'βρες ομάδα'] }
   : { href: path('/join/'), label: 'Γίνε μέλος', words: ['Γίνε μέλος', 'γράφεις κώδικα', 'σχεδιάζεις', 'έχεις ιδέα'] };
 const next = upcoming.find((e) => !e.data.example);
 const days = next ? daysUntil(next) : 0;
-const current = (href: string) => ((href === '/' ? here === path('/') : here.startsWith(path(href))) ? 'page' : undefined);
+const current = (href: string) => (here.startsWith(path(href)) ? 'page' : undefined);
 const inPeople = people.some(([href]) => current(href));
 ---
 <!doctype html>
@@ -225,7 +226,7 @@ const inPeople = people.some(([href]) => current(href));
   .motion { padding: 0.2rem 0.7rem; border: 1px solid currentColor; background: none; color: var(--accent); font: inherit; cursor: pointer; }
   .motion:hover { background: var(--accent); color: var(--on-accent); }
   /* Στο κινητό το μενού είναι μπάρα κάτω, εκεί που φτάνει ο αντίχειρας. */
-  @media (max-width: 54rem) {
+  @media (max-width: 61rem) {
     header nav { display: none; }
     footer { padding-bottom: calc(4.2rem + env(safe-area-inset-bottom)); }
     .tabs { display: block; position: fixed; inset: auto 0 0; z-index: 4; padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line); font-size: 0.75rem; }
