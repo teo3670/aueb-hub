@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { daysLeft, eventTitle, memberName, projectTitle } from '../lib/data';
-import { path } from '../lib/site';
+import { contactUrl, path } from '../lib/site';
 
 interface Props { opening: CollectionEntry<'openings'>; level?: 'h2' | 'h3' }
 const { opening, level: Title = 'h3' } = Astro.props;
@@ -10,7 +10,7 @@ const kind = { project: 'Project ψάχνει άτομα', hackathon: 'Ομάδ�
 const tone = { project: 'deep', hackathon: 'dark', available: 'mint' }[o.type];
 const free = o.seats.filter((s) => !s.taken).length;
 const left = daysLeft(opening);
-const href = o.contact.startsWith('https://') ? o.contact : `mailto:${o.contact}?subject=${encodeURIComponent(o.title)}`;
+const href = contactUrl(o.contact, o.title);
 const seatsText =
   free === 0 ? 'Οι θέσεις καλύφθηκαν' : `${free === 1 ? 'Μένει' : 'Μένουν'} ${free} από ${o.seats.length} θέσεις`;
 ---

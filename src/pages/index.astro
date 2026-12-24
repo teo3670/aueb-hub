@@ -3,19 +3,20 @@ import Boot from '../components/Boot.astro';
 import Strips from '../components/Strips.astro';
 import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
+import Idea from '../components/Idea.astro';
 import Event from '../components/Event.astro';
 import Panel from '../components/Panel.astro';
 import Prompt from '../components/Prompt.astro';
 import Rain from '../components/Rain.astro';
 import Terminal from '../components/Terminal.astro';
-import { formatDate, memberName, members, openings, projects, upcoming } from '../lib/data';
+import { formatDate, ideas, memberName, members, openings, projects, upcoming } from '../lib/data';
 import { STAGES } from '../lib/stages';
 import { formUrl, path } from '../lib/site';
 
 const next = upcoming.find((e) => !e.data.example)?.data;
 const real = projects.filter((p) => !p.data.example).slice(0, 4).map((p) => p.data.title);
 const steps: { title: string; text: string; href: string; link: string }[] = [
-  { title: STAGES[0], text: 'Βάλε την εργασία ή την πτυχιακή σου όπως είναι. Γράψε τι πρόβλημα λύνει και για ποιον.', href: formUrl('project'), link: 'Πρόσθεσε project' },
+  { title: STAGES[0], text: 'Γράψε τι πρόβλημα λύνει και για ποιον. Δεν χρειάζεται να υπάρχει κώδικας, αλλά αν έχεις repo το βάζεις κι αυτό.', href: formUrl('idea'), link: 'Βάλε ιδέα' },
   { title: STAGES[1], text: 'Βρες όσους σου λείπουν, και από άλλες σχολές: κώδικα, design, νούμερα, πωλήσεις.', href: formUrl('opening'), link: 'Βάλε αγγελία' },
   { title: STAGES[2], text: 'Δώσ’ το σε ανθρώπους εκτός παρέας και άκου τι λένε. Δείξ’ το σε events και hackathons.', href: path('/events/'), link: 'Δες τα events' },
   { title: STAGES[3], text: 'Συμφωνήστε γραπτά ποιος έχει τι. Αν βγήκε από εργαστήριο ή πτυχιακή, ρωτήστε πρώτα τη σχολή για τα δικαιώματα.', href: path('/projects/'), link: 'Δες ποιοι προχωρούν' },
@@ -29,6 +30,7 @@ const count = (list: { data: { example?: boolean } }[]) => list.filter((e) => !e
 const boot = [
   'mount /aueb-hub',
   `load members   ${count(members)}`,
+  `load ideas     ${count(ideas)}`,
   `load projects  ${count(projects)}`,
   `load events    ${count(upcoming)}`,
 ];
@@ -46,6 +48,7 @@ const boot = [
         <div class="intro">
           <p class="lede">Το aueb hub είναι μια βάση για φοιτητικά projects από κάθε πανεπιστήμιο. Φέρνεις μια εργασία, μια πτυχιακή ή σκέτη ιδέα, βρίσκεις ομάδα και την πας παρακάτω. Εδώ μπορείς να:</p>
           <ul class="dots">
+            <li><a href={path('/ideas/')}>ρίξεις μια ιδέα</a> και βρεις ποιοι θα τη φτιάξουν μαζί σου</li>
             <li><a href={path('/openings/')}>βρεις άτομα ή ομάδα</a> για startup ή για το επόμενο hackathon</li>
             <li><a href={formUrl('project')}>δείξεις κάτι που έφτιαξες</a>, ακόμα κι αν δεν έχει τελειώσει</li>
             <li><a href={path('/projects/')}>βοηθήσεις σε ένα project</a> που ζητάει άτομα</li>
@@ -53,7 +56,7 @@ const boot = [
           </ul>
           <div class="actions">
             <a class="button" href={path('/join/')}>Γίνε μέλος</a>
-            <a href={formUrl('opening')}>Βάλε αγγελία</a>
+            <a href={formUrl('idea')}>Βάλε ιδέα</a>
           </div>
         </div>
         <Terminal />
@@ -75,6 +78,14 @@ const boot = [
         {upcoming.slice(0, 2).map((e) => <Event event={e} />)}
       </Panel>
     )}
+
+    <Panel title="Ιδέες για υλοποίηση" tone="mint" more={[path('/ideas/'), 'Όλες οι ιδέες']}>
+      {ideas.length ? (
+        <div class="board wide">{ideas.slice(0, 2).map((i) => <Idea idea={i} />)}</div>
+      ) : (
+        <p>Καμία ανοιχτή ιδέα αυτή τη στιγμή. <a href={formUrl('idea')}>Βάλε την πρώτη.</a></p>
+      )}
+    </Panel>
 
     <Panel title="Ψάχνουν άτομα τώρα" more={[path('/openings/'), 'Όλες οι αγγελίες']}>
       {openings.length ? (

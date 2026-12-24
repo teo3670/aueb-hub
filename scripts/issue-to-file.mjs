@@ -78,6 +78,24 @@ function opening() {
   };
 }
 
+function idea() {
+  return {
+    path: `ideas/${ISSUE_NUMBER}.yml`,
+    title: `Ιδέα από ${user}`,
+    data: {
+      title: text('Τίτλος ιδέας'),
+      description: text('Τι θέλεις να φτιαχτεί'),
+      repo: repoName(text('Repo της ιδέας')),
+      ready: text('Τι υπάρχει ήδη'),
+      needs: items('Ποιους ψάχνεις', '\n'),
+      author: user,
+      contact: url(text('Πώς θα σε βρουν')),
+      posted: new Date().toISOString().slice(0, 10),
+      project: text('Έγινε project'),
+    },
+  };
+}
+
 function project() {
   const title = text('Όνομα project') ?? '';
   const id = slug(title);
@@ -107,7 +125,7 @@ function project() {
   };
 }
 
-const kind = fields.has('Είδος αγγελίας') ? opening : fields.has('Όνομα project') ? project : fields.has('Τμήμα') ? member : null;
+const kind = fields.has('Είδος αγγελίας') ? opening : fields.has('Τίτλος ιδέας') ? idea : fields.has('Όνομα project') ? project : fields.has('Τμήμα') ? member : null;
 if (!kind) {
   console.log('Δεν είναι φόρμα του site.');
 } else {

@@ -4,7 +4,7 @@ title: "Νέο project"
 body:
   - type: markdown
     attributes:
-      value: Χρειάζεται να έχεις ήδη προφίλ στο site.
+      value: Χρειάζεται να έχεις ήδη προφίλ στο site. Αν δεν έχει ξεκινήσει ακόμα, βάλ' το καλύτερα ως [ιδέα](https://github.com/teo3670/aueb-hub/issues/new?template=idea.yml).
   - type: input
     attributes: { label: Όνομα project }
     validations: { required: true }
@@ -12,7 +12,7 @@ body:
     attributes: { label: Τι κάνει, description: "Μία πρόταση, 20 έως 180 χαρακτήρες. Τι λύνει και για ποιον;" }
     validations: { required: true }
   - type: dropdown
-    attributes: { label: Κατάσταση, options: [Ιδέα, Σε εξέλιξη, Πρώτοι χρήστες, Startup, Ολοκληρωμένο] }
+    attributes: { label: Κατάσταση, options: [Σε εξέλιξη, Πρώτοι χρήστες, Startup, Ολοκληρωμένο] }
     validations: { required: true }
   - type: dropdown
     attributes: { label: Πώς ξεκίνησε, options: [Εργασία μαθήματος, Πτυχιακή ή διπλωματική, Έρευνα, Hackathon, Προσωπικό project] }

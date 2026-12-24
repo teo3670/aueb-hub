@@ -1,5 +1,5 @@
 ---
-import { members, ROLE_NAMES, roleOf, openings, projects, upcoming, past } from '../lib/data';
+import { members, ROLE_NAMES, roleOf, openings, ideas, projects, upcoming, past } from '../lib/data';
 import { path } from '../lib/site';
 
 const kinds = { project: 'project', hackathon: 'hackathon', available: 'διαθέσιμος διαθέσιμη' };
@@ -7,6 +7,9 @@ const entries = [
   ...openings.map(({ data: o }) => ({
     kind: 'Αγγελία', title: o.title, url: path('/openings/'),
     text: [o.title, o.description, kinds[o.type], ...o.skills, ...o.seats.filter((s) => !s.taken).map((s) => s.role)].join(' '),
+  })),
+  ...ideas.map(({ id, data: i }) => ({
+    kind: 'Ιδέα', title: i.title, url: path(`/ideas/#${id}`), text: [i.title, i.description, i.ready, i.repo ?? 'από την αρχή', ...i.needs].join(' '),
   })),
   ...projects.map(({ id, data: p }) => ({
     kind: 'Project', title: p.title, url: path(`/projects/${id}/`), text: [p.title, p.summary, p.status, p.origin, p.goal, ...p.tags, ...p.helpWanted].join(' '),
@@ -18,7 +21,7 @@ const entries = [
     kind: 'Event', title: e.title, url: path(`/events/#${id}`), text: [e.title, e.kind, e.place].join(' '),
   })),
 ];
-const sections = { openings: path('/openings/'), projects: path('/projects/'), members: path('/members/'), events: path('/events/'), join: path('/join/') };
+const sections = { ideas: path('/ideas/'), openings: path('/openings/'), projects: path('/projects/'), members: path('/members/'), events: path('/events/'), join: path('/join/') };
 const json = JSON.stringify({ entries, sections }).replace(/</g, '\\u003c');
 const tries = ['frontend', 'hackathon', 'party', 'help'];
 ---
@@ -46,6 +49,7 @@ const tries = ['frontend', 'hackathon', 'party', 'help'];
   const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ');
   const index = entries.map((e) => ({ ...e, text: plain(`${e.kind} ${e.text}`) }));
   const names: Record<string, string> = {
+    ideas: 'ideas', idees: 'ideas', ιδεεσ: 'ideas',
     openings: 'openings', aggelies: 'openings', αγγελιεσ: 'openings',
     projects: 'projects', members: 'members', meli: 'members', μελη: 'members',
     events: 'events', join: 'join', συμμετοχη: 'join',

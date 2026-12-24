@@ -74,6 +74,22 @@ const openings = defineCollection({
     }),
 });
 
+const ideas = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './ideas' }),
+  schema: z.strictObject({
+    title: z.string().min(5).max(80),
+    description: z.string().min(20).max(500),
+    repo: repo.optional(), // χωρίς repo, η ιδέα ξεκινά από την αρχή
+    ready: z.string().max(200).optional(),
+    needs: z.array(z.string().max(50)).min(1).max(6),
+    author: reference('members'),
+    contact,
+    posted: z.coerce.date(),
+    project: reference('projects').optional(), // όταν γίνει project, φεύγει από τις ιδέες
+    example,
+  }),
+});
+
 const events = defineCollection({
   loader: glob({ pattern: '*.md', base: './events' }),
   schema: z.strictObject({
@@ -100,4 +116,4 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { members, projects, openings, events };
+export const collections = { members, projects, openings, ideas, events };

@@ -1,0 +1,25 @@
+---
+import Panel from '../components/Panel.astro';
+import Base from '../layouts/Base.astro';
+import Filters from '../components/Filters.astro';
+import Idea from '../components/Idea.astro';
+import { ideas, IDEA_DAYS } from '../lib/data';
+import { formUrl } from '../lib/site';
+---
+<Base title="Ιδέες" description="Ιδέες φοιτητών που ψάχνουν άτομα για να υλοποιηθούν, από την αρχή ή πάνω σε υπάρχον repo.">
+  <div class="page">
+    <Panel title="Ιδέες" level="h1" cmd="ls idees/"><div class="intro">
+      <p class="lede">Πράγματα που θέλουμε να φτιάξουμε και χρειάζονται άτομα. Άλλα ξεκινούν από το μηδέν, άλλα έχουν ήδη repo και συνεχίζεις από εκεί.</p>
+      <a class="button" href={formUrl('idea')}>Βάλε ιδέα</a>
+    </div></Panel>
+    <div>
+      {ideas.length > 0 && <Filters label="Από πού ξεκινά" options={[['all', 'Όλες'], ['scratch', 'Από την αρχή'], ['repo', 'Υπάρχει repo']]} />}
+      <div class="board wide">{ideas.map((i) => <Idea idea={i} level="h2" />)}</div>
+      <div class="none plate empty" role="status" hidden={ideas.length > 0}>
+        <p><strong>Καμία ιδέα εδώ</strong></p>
+        <p>Γράψε τι θέλεις να φτιάξεις και ποιους χρειάζεσαι. Μένει για {IDEA_DAYS} ημέρες.</p>
+        <a class="button" href={formUrl('idea')}>Βάλε την πρώτη</a>
+      </div>
+    </div>
+  </div>
+</Base>

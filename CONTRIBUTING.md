@@ -5,7 +5,7 @@
 Χρειάζεσαι μόνο λογαριασμό στο GitHub. Οι φόρμες φτιάχνουν το Pull Request για εσένα.
 
 1. [Γίνε μέλος](https://github.com/teo3670/aueb-hub/issues/new?template=member.yml)
-2. Αφού εγκριθεί, [πρόσθεσε project](https://github.com/teo3670/aueb-hub/issues/new?template=project.yml) ή [βάλε αγγελία](https://github.com/teo3670/aueb-hub/issues/new?template=opening.yml)
+2. Αφού εγκριθεί, [βάλε ιδέα](https://github.com/teo3670/aueb-hub/issues/new?template=idea.yml), [πρόσθεσε project](https://github.com/teo3670/aueb-hub/issues/new?template=project.yml) ή [βάλε αγγελία](https://github.com/teo3670/aueb-hub/issues/new?template=opening.yml)
 
 Για διόρθωση, κάνε edit στο ίδιο issue.
 
@@ -52,13 +52,14 @@
 
 6. Άνοιξε το fork σου στο GitHub και πάτα **Compare & pull request**. Αν ο έλεγχος βγει κόκκινος, το μήνυμα λέει ποιο πεδίο θέλει διόρθωση.
 
-## Projects, αγγελίες και events
+## Ιδέες, projects, αγγελίες και events
 
 Αντίγραψε ένα αρχείο `paradeigma-*` από τον αντίστοιχο φάκελο, άλλαξε τα στοιχεία και **σβήσε τη γραμμή `example: true`**.
 
 - Στα `makers`, `author` και `members` βάζεις το όνομα του αρχείου του μέλους, χωρίς το `.yml`.
+- Στις ιδέες, βάλε `repo: xristis/onoma` αν υπάρχει ήδη κώδικας. Χωρίς αυτό φαίνεται «Από την αρχή». Όταν γίνει project, πρόσθεσε `project: onoma-arxeiou`.
 - Στις αγγελίες, όταν καλυφθεί μια θέση πρόσθεσε `taken: true`. Για ανανέωση άλλαξε το `posted`.
-- Στα projects, το `status` είναι Ιδέα, Σε εξέλιξη, Πρώτοι χρήστες, Startup ή Ολοκληρωμένο. Με `goal: Startup` φαίνεται και η διαδρομή.
+- Στα projects, το `status` είναι Σε εξέλιξη, Πρώτοι χρήστες, Startup ή Ολοκληρωμένο. Με `goal: Startup` φαίνεται και η διαδρομή.
 - Στα projects, γράψε ποιο πρόβλημα λύνεις, μια απόφαση που πήρες και τι θα έκανες αλλιώς.
 
 ## Κανόνες
